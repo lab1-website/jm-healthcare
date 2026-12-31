@@ -32,8 +32,8 @@ app.use(morgan(ENV.NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
-// Health check (matching mahamaya gateway health/ping endpoints)
-app.get(['/health', '/api/health'], (_req, res) => {
+// Health check (matching mahamaya gateway root/health/ping endpoints)
+app.get(['/', '/health', '/api/health'], (_req, res) => {
   res.json({
     success: true,
     status: 'ok',

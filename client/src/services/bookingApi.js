@@ -12,7 +12,8 @@ import { CLINIC, HOME_COLLECTION_SLOTS, buildWhatsAppHref } from '../config/clin
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '')
   .trim()
-  .replace(/\/+$/, '');
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
 
 const REQUEST_TIMEOUT_MS = 20000;
 const LAST_BOOKING_STORAGE_KEY = 'jm_healthcare_last_booking_v2';
