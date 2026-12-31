@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette derived directly from the official J.M. Health Care letterhead */
+  --color-navy-950: #0A1B4E;
+  --color-navy-900: #0F2A7A;
+  --color-navy-800: #173896;
+  --color-navy-100: #E6ECF9;
+  --color-navy-50: #F3F6FC;
+
+  --color-crimson-800: #8D151B;
+  --color-crimson-700: #B31D24;
+  --color-crimson-100: #FCEBEC;
+  --color-crimson-50: #FDF5F5;
+
+  --color-surface: #FFFFFF;
+  --color-canvas: #F8FAFC;
+  --color-canvas-warm: #F5F6F8;
+  --color-line: #E2E8F0;
+  --color-line-strong: #CBD5E1;
+
+  --color-ink: #132036;
+  --color-ink-muted: #4A576D;
+  --color-ink-subtle: #64748B;
+
+  --color-whatsapp: #166E3E;
+  --color-whatsapp-hover: #115731;
+
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Strictly zero animations across the entire application */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Accessible crisp focus indicators without motion */
+:focus-visible {
+  outline: 2px solid var(--color-navy-900);
+  outline-offset: 2px;
+}
+
+/* Clean print layout for Booking Summary slip */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
